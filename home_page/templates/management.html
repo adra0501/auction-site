@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input{
+             padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 14px;
+        }
+        button{
+            color: white;
+            
+            background-color: rgb(10, 36, 202);
+            padding: 5px 30px;
+            border-radius: 2px;          
+            align-self: center
+           
+        }
+        #base_price,#player,#team{
+            background-color: #FAF9F6;
+            box-shadow: 2px 2px 2px rgba(0,0,0,0.2);
+            
+        }
+        #main{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+             background-color: 	#e1e1e1;;    
+            column-gap: 20px;
+            height: 100vh;
+           
+        }
+        #inner{
+           
+            display: flex;
+            flex-direction: column;
+            row-gap: 10px;
+             margin: 20px;
+        }
+        #player{
+            margin: 20px;
+        }
+         form{
+            margin: 5px;
+            display: flex;
+             flex-direction: column;
+             row-gap: 10px;
+             
+        }
+        h1{
+            justify-self: center;
+        }
+
+    </style>
+</head>
+<body>
+    {% extends "management_base.html"%}
+    {% block content %}
+    <div id="main">
+    <div id="inner">
+        <div id="base_price">
+        <form method="post">
+            {% csrf_token %}
+            <label for="sets">Set No</label>
+            <input type="number" name="sets">
+            <label for="base_price">BasePrice</label>
+            <input type="Number" name="base_price">
+            <button type="submit">Submit</button>
+        </form> 
+    </div>
+    <div id="team">
+        <h1>Team Registration</h1>
+        <form method="post">
+            {% csrf_token %}
+            <label for="team_name">Team Name</label>
+            <input type="text" name="team_name">
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    </div>
+    <div id="player">
+          <h1>Player Registration</h1>
+        <form method="post">
+            {% csrf_token %}
+            <label for="player_name">Player Name</label>
+            <input type="text" name="player_name">
+            <label for="set_no">Set</label>
+            <input type="number" name="set_no">
+            <label for="chessid">lichess Id</label>
+            <input type="text" name="chessid">
+            <button type="submit">Submit</button>
+        </form>
+        
+    </div>
+    </div>
+
+    {% endblock %}
+</body>
+</html>

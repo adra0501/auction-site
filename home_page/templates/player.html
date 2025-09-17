@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    #main{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    #add,#del{
+       margin: 20px;
+        justify-content: self;
+        background-color: #FAF9F6;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            padding: 25px;
+    }
+    form{
+         display: flex;
+        flex-direction: column;
+        row-gap: 10px;
+        
+    }
+    select{
+        font-size: 14px;
+        padding: 12px;
+    }
+     label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        input ,option{
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #005b70;
+        }
+        
+        button {
+            color: white;
+            background-color: #0a24ca;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            align-self: center;
+        }
+        h1{
+        
+            text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    border-bottom: 2px solid #005b70;  
+    padding-bottom: 10px;
+        }
+</style>
+</head>
+<body>
+    {% extends "management_base.html" %}
+    {% block content %}
+    <div id="main">
+    <div id="add">
+        <h1>Add Player</h1>  
+          <form method="post">
+            {% csrf_token %}
+        <label for="player_name" >Player Name</label>
+        <input type="text" name="player_name">
+            <label for="chess_id" >Lichess ID</label>
+        <input type="text" name="chess_id">
+        <label for="player_slot">Choose Player set</label>
+        <select name="player_slot">
+            {% for set in sets_list %}
+            <option value="{{ set.set_id }}">Set-{{ set.set_id }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" name="form_type" value="add_player">Add Player</button>
+    </form>
+    </div>
+    <div id="del">
+        <h1>Delete Player</h1>
+    <form method="post">
+        {% csrf_token %}
+        <label for="player_del" >Player Name</label>
+        <input type="text" name="player_del">
+        <button type="submit" name="form_type" value="del_player" style="background-color: red;">Delete Player</button>
+    </form>
+    </div>
+    </div>
+    {% endblock %}
+</body>
+</html>

@@ -1,0 +1,48 @@
+{% extends 'management_base.html' %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     {% block content %}
+    
+             {% include 'auction_content.html' %}
+        </div>
+        <div class="buttons">
+            <form method="post">
+                {% csrf_token %}
+                <div>
+                    {% for team in teams %}
+            <button type="submit" name="button_type" value="{{team.0}}">{{team.0}}</button> 
+            {% endfor %}
+                </div>
+                <div>
+                    <label for="set">Choose Current Set</label>
+                    <select name="set" >
+                        <option value="choice">choose a set</option>
+                        {% for set in sets %}
+                        <option value="{{set.set_id}}">Set-{{set.set_id}}</option>
+                        {% endfor %}
+                    </select>
+                    <button name="button_type" value="submit_set" >Submit Set</button>
+                </div>
+                <div>
+                    <button name="button_type" value="sold" id="sol">Sold</button>
+                    <button name="button_type" value="undo">Undo Bid</button>
+                     <button name="button_type" value="reset">Reset</button>
+                    <button name="button_type" value="next_player">next Player</button>
+                    <button name="button_type" value="unsold" id="sol">UnSold</button>
+                    <button name="button_type" value="undo_sold">Undo Sold</button>
+                    
+                </div>
+            </form>
+        </div>
+    </div>
+  
+   </div>
+    
+  {% endblock %}  
+</body>
+</html>

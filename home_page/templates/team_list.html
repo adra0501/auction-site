@@ -1,0 +1,141 @@
+{% extends 'management_base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {% block content %}
+    <style>
+        .player{
+            display: flex;
+            justify-content:center ;
+            padding: 10px;
+            gap: 20px;
+        }
+        
+        .auction-table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 100%;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border: 2px solid goldenrod;
+        }
+        
+        .auction-table th {
+            font-size: 24px;
+            padding: 15px 10px;
+            background: linear-gradient(135deg, #2d1810, #4a2c1a);
+            color: goldenrod;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: 3px solid goldenrod;
+            
+        }
+        
+        .auction-table th::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, goldenrod, #ffd700);
+        }
+        
+        .auction-table td {
+            padding: 12px 10px;
+            font-size: 18px;
+            color: goldenrod;
+            border-bottom: 1px solid rgba(218, 165, 32, 0.3);
+            transition: all 0.3s ease;
+            background: rgba(26, 26, 46, 0.8);
+            margin:10px;
+        }
+        
+        .auction-table tr:nth-child(even) td {
+            background: rgba(22, 33, 62, 0.8);
+        }
+        
+        .auction-table tr:hover td {
+            background: rgba(218, 165, 32, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(218, 165, 32, 0.3);
+            color: #ffd700;
+        }
+        
+        .auction-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        body{
+            background: #0c0142;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        
+        .innerdiv{
+            margin: 10px;
+            width: 80%;
+        }
+        
+        .empty-team {
+            text-align: center;
+            color: #ccc;
+            font-style: italic;
+            padding: 20px;
+        }
+         h1{
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="player">
+        {% for team in team_list %}
+        {% if team_name == team %}
+       <div class="innerdiv">
+            <table class="auction-table">
+                <h1>{{team}}</h1>
+                <tr>
+                    <th>
+                        name
+                    </th>
+                    <th>
+                        Lichess
+                    </th>
+                    <th>
+                        Price
+                    </th>
+                </tr>
+                {% for players in player %}
+                    {% if players.1 == team %}
+                    <tr>
+                        <td >{{players.0}}</td>
+                        <td>{{players.3|default:""}}</td>
+                        <td>{{players.2|default:"0"}}</td>
+                        
+                    </tr>
+                    {% endif %}
+                {% endfor %}
+                
+                {# Check if no players were found for this team #}
+                {% if not player %}
+                    <tr>
+                        <td colspan="2" class="empty-team">No players available</td>
+                    </tr>
+                {% endif %}
+            </table>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</body>
+{% endblock %}
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Management Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e1e1e1;
+        }
+        
+        #main {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            column-gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .inner {
+            display: flex;
+            flex-direction: column;
+            row-gap: 20px;
+        }
+        
+        #base_price, #team, #player,#sets,#sets1{
+            background-color: #FAF9F6;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            padding: 25px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #005b70;
+            padding-bottom: 10px;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+            row-gap: 15px;
+        }
+        
+        label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        input {
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #005b70;
+        }
+        
+        button {
+            color: white;
+            background-color: #0a24ca;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            align-self: center;
+        }
+        
+        button:hover {
+            background-color: #0820a8;
+        }
+        
+        button.delete-btn {
+            background-color: #dc3545;
+        }
+        
+        button.delete-btn:hover {
+            background-color: #c82333;
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            #main {
+                grid-template-columns: 1fr;
+                row-gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% extends "management_base.html" %}
+    {% block content %}
+    
+    <div id="main">
+        <!-- Left Column -->
+        <div class="inner">
+            <!-- Initial Team Purse Form -->
+            <div id="base_price">
+                <h1>Set Initial Team Purse</h1>
+                <form method="post" action="{% url 'set_purse' %}" >
+                    {% csrf_token %}
+                    <label for="purse">Initial Team Purse Amount</label>
+                    <input type="number" name="purse" id="purse" placeholder="Enter amount" required>
+                    <button type="submit" name="form_type" value="purse">Set Purse</button>
+                </form> 
+            </div>
+            
+            <!-- Team Registration Form -->
+            <div id="team">
+                <h1>Team Registration</h1>
+                <form method="post" action="{% url 'add_team' %}">
+                    {% csrf_token %}
+                    <label for="team_name">Team Name</label>
+                    <input type="text" name="team_name" id="team_name" placeholder="Enter team name" required>
+                    <button type="submit" name="form_type" value="team">Register Team</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Right Column -->
+        <div class="inner">
+        <div id="player">
+            <h1>Team Management</h1>
+            <form method="post" action="{% url 'delete_team' %}">
+                {% csrf_token %}
+                <label for="team_del">Team to Delete</label>
+                <input type="text" name="team_del" id="team_del" placeholder="Enter team name to delete" required>
+                <button type="submit" name="form_type" value="delete" class="delete-btn">Delete Team</button>
+            </form>
+        </div>
+        <div id="sets">
+            <h1>Set Management</h1>
+            <form method="post">
+                {% csrf_token %}
+                <label for="set_del">Set to Delete</label>
+                <input type="number" name="set_del" id="team_del" placeholder="Enter set number to delete" required>
+                <button type="submit" name="form_type" value="del_set" class="delete-btn">Delete Set</button>
+            </form>
+        </div>
+        </div>
+        <div class="inner">
+         <div id="sets1">
+            <h1>Set Addition</h1>
+            <form method="post" >
+                {% csrf_token %}
+                <label for="sets_no">Set No</label>
+                <input type="number" name="sets_no" id="team_del" placeholder="Enter Set number to add" required>
+                <label for="set_price">Base Price</label>
+                <input type="number" name="set_price" id="team_del" placeholder="Enter Base Price for the set" required>
+                <button type="submit" name="form_type" value="add_set" class="delete-btn">Add Set</button>
+            </form>
+        </div>
+        </div>
+        </div>
+    </div>
+    
+    {% endblock %}
+</body>
+</html>

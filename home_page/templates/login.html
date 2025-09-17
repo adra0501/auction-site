@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <Style>
+        .alert{
+            position: relative;
+            width: 400px;
+            padding: 20px 10px;
+            
+        }
+        .alert-error{
+            background-color: red;
+            color: black;
+        }
+        .alert-success{
+            background-color: green;
+            color: black;
+        }
+        button{
+            align-self: center;
+            border-radius: 10px;
+            background-color: blue;
+            padding: 10px 20px;
+        }
+        body{
+            background-color: 	#e1e1e1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+    align-items: center;
+     height: 100vh;
+        }
+        #main{
+            position: relative;
+            display: grid;
+            grid-template-rows: 20% 85% 20%;
+            }
+        .col{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #005b70 ;
+            color:white
+        }
+        a{
+            text-decoration: none;
+            color: black;
+
+        }
+        .log{
+            padding: 30px 10px;
+              background-color: #FAF9F6;
+            box-shadow: 2px 2px 2px rgba(0,0,0,0.2);
+            width: 400px;
+            height: 200px;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            row-gap: 10px;
+            justify-content: start;
+        }
+        input{
+            margin: 5px 0px 20px 0px;
+              border: 1px solid #ccc;
+        border-radius: 4px;
+        font-size: 20px;
+        }
+        label{
+            font-weight: bold;
+        }
+    </Style>
+</head>
+<body>
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{message.tags}}">
+            {{message}}
+        </div>
+        {% endfor %}
+    {% endif %}
+    <div id="main">
+    <div class="col">
+        Log In
+    </div>
+    <Div class="log">
+    <form method="post">
+    {% csrf_token %}
+        <Label for="username">
+            Username
+        </Label>
+        <input type="text" name="username">
+         <Label for="pass">
+            Password
+        </Label>
+        <input type="password" name="pass">
+        <Button type="submit">
+            Login 
+        </Button>
+    </form>
+    </Div>
+    <div class="col">
+        <a href="{% url 'register' %}"> Go To Register Page</a>
+    </div>
+    </div>
+</body>
+</html>
